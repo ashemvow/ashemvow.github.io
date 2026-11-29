@@ -1,3 +1,17 @@
+VERSÃO 14 · DRAVETH E CARTAS DOS HERÓIS
+
+NOVO HERÓI: DRAVETH, O POSSUÍDO DA ARMADURA
+Na loja por R$ 6,99. Fúria da Armadura: por 8 segundos ataca muito mais rápido e se cura a cada golpe, mas recebe mais dano. Investida Desenfreada: dispara em linha reta e joga os inimigos para os lados. Ruptura: salta e racha o chão, atordoando quem está em volta.
+
+NOVO: CARTAS DOS HERÓIS
+Junte cartas repetidas dos seus heróis e evolua cada um do nível 1 ao 10 na tela Heróis. Cada nível dá +4% de vida e +3% de dano. As cartas caem no baú do fim da partida, nas missões, no Passe, no Relicário do Abismo, no Bazar das Areias e na nova aba Cartas da loja.
+
+NOVO: AVISO DOS HERÓIS DA LOJA
+Uma vez por dia, um herói da loja que você ainda não tem aparece num aviso animado ao abrir o jogo.
+
+CORREÇÃO: LOGIN COM GOOGLE
+O erro "No credentials available" foi corrigido. A janela de contas do Google sempre aparece.
+
 VERSÃO 13 · MODO ABISMO
 
 NOVO: MODO ABISMO
