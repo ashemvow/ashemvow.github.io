@@ -57,12 +57,52 @@ function show(user) {
   load();
 }
 
+// ---- login do jogo pelo navegador: conta.html?jogo=CODIGO ----
+// O jogo abre esta página com um código aleatório; depois do login, a sessão é entregue ao jogo
+// (função handoff_put) e o site esquece a sessão sem encerrá-la, para não invalidar o token do jogo.
+const JOGO_KEY = "av_jogo_code";
+(() => {
+  const c = new URLSearchParams(location.search).get("jogo");
+  if (c && /^[a-f0-9]{32,128}$/.test(c)) { try { sessionStorage.setItem(JOGO_KEY, c); } catch (e) {} }
+})();
+function jogoCode() { try { return sessionStorage.getItem(JOGO_KEY) || ""; } catch (e) { return ""; } }
+let entregando = false;
+async function entregarAoJogo(session) {
+  const code = jogoCode();
+  if (!code || !session || entregando) return false;
+  entregando = true;
+  msg("Conectando ao jogo...");
+  const { data, error } = await sb.rpc("handoff_put", { p_code: code, p_refresh: session.refresh_token });
+  try { sessionStorage.removeItem(JOGO_KEY); } catch (e) {}
+  if (error || data !== true) { msg("Não foi possível conectar ao jogo. Volte ao jogo e tente de novo."); entregando = false; return true; }
+  sb.auth.stopAutoRefresh();
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith("sb-") && k.endsWith("-auth-token")) localStorage.removeItem(k); } catch (e) {}
+  $("login-box").innerHTML = '<h2>Pronto!</h2><p style="font-size:1.15rem">Você entrou com <strong></strong>. Pode fechar esta página e <strong>voltar para o jogo</strong>: ele entra sozinho em alguns segundos.</p>';
+  $("login-box").querySelector("strong").textContent = (session.user && session.user.email) || "a sua conta Google";
+  return true;
+}
+if (jogoCode()) {
+  const h = document.querySelector("main.conta h1"); if (h) h.textContent = "Entrar no jogo";
+  const l = document.querySelector(".lead2"); if (l) l.textContent = "Entre com a sua conta Google para conectar o Ashem Vow. Depois é só voltar para o jogo.";
+}
+
 $("entrar").onclick = async () => {
   msg("Abrindo o Google...");
   const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
   if (error) msg("Não foi possível entrar agora. Tente de novo.");
 };
 $("sair").onclick = async () => { await sb.auth.signOut(); msg(""); show(null); };
-sb.auth.onAuthStateChange((_e, session) => show(session ? session.user : null));
-sb.auth.getSession().then(({ data }) => show(data.session ? data.session.user : null));
+sb.auth.onAuthStateChange((_e, session) => {
+  if (session && jogoCode()) { entregarAoJogo(session); return; }
+  if (!entregando) show(session ? session.user : null);
+});
+sb.auth.getSession().then(async ({ data }) => {
+  if (data.session && jogoCode()) { await entregarAoJogo(data.session); return; }
+  if (!data.session && jogoCode() && !location.hash.includes("access_token") && !location.search.includes("code=")) {
+    msg("Abrindo o Google...");
+    sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
+    return;
+  }
+  if (!entregando) show(data.session ? data.session.user : null);
+});
 draw();
