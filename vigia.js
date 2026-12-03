@@ -16,7 +16,7 @@
   function anotar(tipo, html) { log.unshift({ tipo, html }); log.length = Math.min(log.length, 40); $('log').innerHTML = log.map(l => `<li class="${l.tipo}">${l.html}</li>`).join(''); }
 
   // ---------- conhecimento do Vigia ----------
-  const SITE_URL = 'https://ashemvow.github.io';
+  const SITE_URL = 'https://ashemvow.com.br';
   const LINKS = [
     ['Site do jogo', SITE_URL],
     ['Inscrição no teste fechado', SITE_URL + '/#inscricao'],

@@ -143,7 +143,7 @@
     cx.fillStyle = '#e04b3c'; cx.beginPath(); cx.arc(52, 58, 7, 0, 7); cx.fill();
     texto('CORRIDA DAS CINZAS · AO VIVO', 68, 65, 20, '#c8742a', 'left', 'IM Fell English');
     texto('Jogue pelo celular', 48, 108, 36, '#f3e7d2');
-    cx.fillStyle = '#9b1c1f'; cx.fillRect(48, 122, 330, 40); texto('ashemvow.github.io/salao', 60, 152, 28, '#f3e7d2');
+    cx.fillStyle = '#9b1c1f'; cx.fillRect(48, 122, 330, 40); texto('ashemvow.com.br/salao', 60, 152, 28, '#f3e7d2');
     texto(`${n} ${n === 1 ? 'corredor' : 'corredores'}`, 508, 152, 24, '#c79a4f', 'right');
     if (G.estado === 'corrida') {
       const vivos = lista.filter(r => r.morte == null || r.passo < r.morte).length;
@@ -167,7 +167,7 @@
       texto(t1, 960, 430, 84, '#ffd27a', 'center'); texto(t2, 960, 490, 30, '#d8cdbb', 'center', 'IM Fell English'); if (t3) texto(t3, 960, 552, 26, '#c79a4f', 'center', 'IM Fell English'); };
     if (!conectado) meio('Conectando...', 'Ligando a corrida ao Salão.');
     else if (!aberto) meio('Salão fechado', 'Abra o Salão na página de controle para a corrida funcionar.');
-    else if (G.estado === 'espera') meio('Corrida das Cinzas', 'Entre em ashemvow.github.io/salao e corra com o chat. Um toque para pular, segure para pular mais alto.');
+    else if (G.estado === 'espera') meio('Corrida das Cinzas', 'Entre em ashemvow.com.br/salao e corra com o chat. Um toque para pular, segure para pular mais alto.');
     else if (G.estado === 'contagem') { const s = Math.max(1, Math.ceil((G.inicio - performance.now()) / 1000)); meio(`Largada em ${s}`, `${n} ${n === 1 ? 'corredor na linha' : 'corredores na linha'}. Ainda dá tempo de entrar.`, 'O último de pé vence a rodada.'); }
     else if (G.estado === 'fim' && G.res) {
       const r = G.res, falta = Math.max(0, Math.ceil((G.fimEm - performance.now()) / 1000));
