@@ -8,7 +8,7 @@
 <meta property="og:description" content="Obra complementar ao jogo Ashem Vow. Leia grátis.">
 <meta property="og:image" content="https://ashemvow.com.br/assets/manga/capa.jpg">
 <meta property="og:type" content="book">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="google-adsense-account" content="ca-pub-4655197030235579">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Spectral:ital,wght@0,500;1,500&family=Comic+Neue:wght@700&display=swap">
 <style>
@@ -129,7 +129,6 @@ function render() {
   const v = V(); palco.innerHTML = "";
   document.getElementById("titulo").textContent = v.titulo;
   document.getElementById("volcap").textContent = v.cap;
-  document.title = "Ashem Vow · Mangá Volume " + (vi + 1);
   document.querySelectorAll("#vols button").forEach((b, i) => b.setAttribute("aria-current", i === vi ? "true" : "false"));
   if (atual < v.paginas.length) {
     const p = v.paginas[atual];
@@ -152,14 +151,28 @@ function render() {
   document.getElementById("barra").style.width = ((atual + 1) / total() * 100) + "%";
   document.getElementById("ant").disabled = atual === 0 && vi === 0;
   document.getElementById("prox").disabled = atual === total() - 1 && vi === VOLUMES.length - 1;
-  const h = "#v" + (vi + 1) + "p" + (atual + 1);
-  if (location.hash !== h) history.replaceState(null, "", h);
+  const q = "?v=" + (vi + 1) + "&p=" + (atual + 1);
+  if (location.search !== q || location.hash) history.replaceState(null, "", "manga.html" + q);
+  const fim = atual === v.paginas.length;
+  document.title = "Ashem Vow · Mangá Volume " + (vi + 1) + (fim ? " · Fim" : " · Página " + (atual + 1));
+  let can = document.querySelector('link[rel="canonical"]');
+  if (!can) { can = document.createElement("link"); can.rel = "canonical"; document.head.appendChild(can); }
+  can.href = "https://ashemvow.com.br/manga.html" + q;
+  // anúncios só na capa e na página final de cada volume (o miolo do mangá fica sem anúncio)
+  if ((atual === 0 || fim) && !document.getElementById("ads-js")) {
+    const a = document.createElement("script"); a.id = "ads-js"; a.async = true; a.crossOrigin = "anonymous";
+    a.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4655197030235579";
+    document.head.appendChild(a);
+  }
   const pp = v.paginas[atual + 1]; if (pp) pp.q.forEach(q => { const i = new Image(); i.src = q.i; });
 }
+let carregado = false;
 function ir(v, p) {
   v = Math.max(0, Math.min(VOLUMES.length - 1, v));
   p = Math.max(0, Math.min(VOLUMES[v].paginas.length, p));
-  vi = v; atual = p; render(); window.scrollTo({ top: 0 });
+  // cada página do mangá é uma página de verdade (endereço próprio), como nos sites de mangá
+  if (carregado) { if (v !== vi || p !== atual) location.href = "manga.html?v=" + (v + 1) + "&p=" + (p + 1); return; }
+  carregado = true; vi = v; atual = p; render(); window.scrollTo({ top: 0 });
 }
 function avancar(d) {
   if (d > 0) { if (atual < total() - 1) ir(vi, atual + 1); else if (vi < VOLUMES.length - 1) ir(vi + 1, 0); }
@@ -171,6 +184,8 @@ document.getElementById("ant").onclick = () => avancar(-1);
 document.getElementById("prox").onclick = () => avancar(1);
 addEventListener("keydown", e => { if (e.key === "ArrowRight") avancar(1); if (e.key === "ArrowLeft") avancar(-1); });
 function doHash() {
+  const u = new URLSearchParams(location.search);
+  if (u.has("v")) return [(parseInt(u.get("v"), 10) || 1) - 1, (parseInt(u.get("p"), 10) || 1) - 1];
   let m = /^#v(\d+)p(\d+)$/.exec(location.hash); if (m) return [+m[1] - 1, +m[2] - 1];
   m = /^#p(\d+)$/.exec(location.hash); if (m) return [0, +m[1] - 1];
   m = /^#v(\d+)$/.exec(location.hash); if (m) return [+m[1] - 1, 0];
