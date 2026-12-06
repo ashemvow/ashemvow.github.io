@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashem Vow · ação dark fantasy para Android</title>
+<meta name="description" content="Ashem Vow: ação e sobrevivência em pixel art dark fantasy para Android. 12 heróis, 6 cenários e 18 chefes. Inscreva-se no teste fechado.">
+<meta property="og:title" content="Ashem Vow · inscrições abertas"><meta property="og:image" content="assets/og-image.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="Um juramento forjado em cinzas. Inscreva-se no teste fechado para Android.">
+<meta name="theme-color" content="#0c0a09">
+<link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="previa.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4655197030235579" crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-4655197030235579">
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+<div id="progress" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="logo" href="#topo"><img src="assets/emblema.webp" alt="" width="40" height="40">Ashem Vow</a>
+  <button id="menu" class="menu" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav id="links"><a href="#saga">A saga</a><a href="#momentos">O jogo</a><a href="#herois">Heróis</a><a href="#criaturas">Criaturas</a><a href="#noticias">Notícias</a><a href="#perguntas">Perguntas</a><a href="manga.html">Mangá</a><a href="salao.html">Salão ao vivo</a><a href="conta.html">Conta</a><a class="nav-cta" href="#inscricao">Inscreva-se</a></nav>
+</header>
+
+<section id="topo" class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="selo"><i aria-hidden="true"></i><span id="status"></span></p>
+      <h1>Ashem <span>Vow</span></h1>
+      <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
+      <p id="frase" class="frase"></p>
+      <p id="chamada" class="chamada"></p>
+      <div class="btns"><a class="btn red" href="#inscricao">Quero ser testador</a><a class="btn" href="manga.html">Ler o mangá grátis</a></div><p class="hero-play">Teste fechado aberto na Google Play</p>    </div>
+    <div class="hero-art"><figure class="tela-jogo"><video src="assets/topo-gameplay.mp4" poster="assets/topo-gameplay.webp" autoplay muted loop playsinline preload="auto" aria-label="Gameplay de Ashem Vow: Garrick no Modo Abismo"></video><figcaption>Gameplay real · Modo Abismo</figcaption></figure></div>
+  </div>
+</section>
+
+<div class="faixa" aria-label="Destaques do jogo"><div id="faixa" class="faixa-trilho"></div></div>
+
+<main>
+  <section id="momentos"><header class="sec"><span>Direto do jogo</span><h2>Seis momentos</h2></header>
+    <div class="carrossel">
+      <div id="mom-trilho" class="mom-trilho" tabindex="0" aria-label="Momentos do jogo"></div>
+      <div class="mom-ctrl"><button type="button" id="mom-ant" class="seta" aria-label="Momento anterior">‹</button><span id="mom-n" aria-live="polite"></span><button type="button" id="mom-prox" class="seta" aria-label="Próximo momento">›</button></div>
+    </div>
+  </section>
+
+  <section id="herois"><header class="sec"><span>Doze juramentos</span><h2>Heróis</h2></header>
+    <p class="lead">Cada herói tem habilidades só dele. Toque num retrato para conhecer.</p>
+    <div id="roster" class="roster" role="tablist" aria-label="Escolha um herói"></div>
+    <article id="heroi-det" class="heroi-det" role="tabpanel" aria-live="polite"></article>
+  </section>
+
+  <section id="manga-faixa" class="manga-faixa">
+    <a class="mf-capa" href="manga.html"><img src="assets/manga/q01.webp?v=2" alt="Capa do mangá Ashem Vow, Volume 1: A Lua Rubra" loading="lazy" width="600" height="900"></a>
+    <div class="mf-texto"><header class="sec"><span>A história continua aqui</span><h2>Leia o mangá grátis</h2></header>
+      <p class="lead">Dois volumes em nanquim contam como Garrick virou a Chave e por que doze pessoas acordaram com a mesma marca. O jogo traz a ação; a história está no mangá.</p>
+      <div class="btns"><a class="btn red" href="manga.html?v=1&amp;p=1">Começar o Volume 1</a><a class="btn" href="manga.html?v=2&amp;p=1">Volume 2</a></div></div>
+  </section>
+  <section id="inscricao" class="inscricao">
+    <div class="insc-texto">
+      <header class="sec"><span>Teste fechado · Android</span><h2>Seja um dos primeiros</h2></header>
+      <p class="lead">Inscreva-se para jogar Ashem Vow antes do lançamento. Use o e-mail da conta Google que você usa na Play Store.</p>
+      <ul id="vantagens" class="vantagens"></ul>
+      <div id="meta" class="meta" hidden><div class="meta-txt"><b id="meta-n">0</b> inscritos <span id="meta-alvo"></span></div><div class="meta-barra"><i id="meta-barra"></i></div></div>
+    </div>
+    <form id="form-insc" class="insc-form" novalidate>
+      <label><span>E-mail da conta Google <em>*</em></span><input type="email" name="email" id="f-email" required autocomplete="email" placeholder="voce@gmail.com" maxlength="120"></label>
+      <label>Apelido<input type="text" name="nome" maxlength="40" autocomplete="nickname" placeholder="Como quer ser chamado"></label>
+      <div class="dupla">
+        <label>Modelo do celular<input type="text" name="celular" maxlength="60" placeholder="Ex.: Galaxy A15"></label>
+        <label>Onde conheceu o jogo<select name="origem"><option value="">Escolha</option><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Twitch</option><option>Reddit</option><option>Discord</option><option>Amigo</option><option>Outro</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" name="testador" checked><span>Quero participar do teste fechado no Android</span></label>
+      <label class="check"><input type="checkbox" name="aceite" required><span>Aceito receber e-mails sobre o Ashem Vow e li a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+      <button type="submit" class="btn red grande" id="f-enviar">Garantir minha vaga</button>
+      <p id="f-msg" class="f-msg" role="status" aria-live="polite"></p>
+    </form>
+    <div id="insc-ok" class="insc-ok" hidden>
+      <img src="assets/emblema.webp" alt="" width="84" height="84">
+      <h3>Juramento feito.</h3>
+      <p id="ok-txt"></p>
+      <div class="btns" id="ok-redes"></div>
+      <button type="button" id="outro" class="link-btn">Inscrever outro e-mail</button>
+    </div>
+  </section>
+
+  <section id="saga"><header class="sec"><span>Em vídeo</span><h2>A saga</h2></header>
+    <p class="lead">Onze capítulos, da Lua Rubra à escolha final: renovar ou quebrar o juramento.</p>
+    <div class="video" id="saga-video" data-id="7UhEcFNO2N4">
+      <button type="button" class="vplay" aria-label="Assistir à saga de Ashem Vow">
+        <img src="assets/saga-miniatura.webp" alt="Ashem Vow: a saga completa" width="1280" height="720" loading="lazy"><span class="vbtn" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <section id="jogo"><header class="sec"><span>Como se joga</span><h2>Uma partida</h2></header>
+    <p id="sobre" class="lead"></p>
+    <ol id="partida" class="partida"></ol>
+    <ul id="numeros" class="numeros"></ul>
+  </section>
+
+  <section id="alem"><header class="sec"><span>Além da partida</span><h2>Para voltar todo dia</h2></header><div id="recursos" class="recursos"></div></section>
+
+  <section id="criaturas"><header class="sec"><span>Bestiário</span><h2>Criaturas</h2></header><p class="lead">Todas voam. Cada cenário tem nove espécies próprias, nas cores do lugar, e três chefes.</p><div id="criaturas-abas" class="abas"></div><div id="criaturas-itens" class="criaturas"></div></section>
+
+  <section id="telas"><header class="sec"><span>Mídia</span><h2>Telas do jogo</h2></header><div id="telas-itens" class="telas"></div></section>
+
+  <div class="ad" data-ad></div>
+
+  <section id="noticias"><header class="sec"><span>Do juramento</span><h2>Notícias</h2></header><div id="news" class="news-cards"></div><p style="text-align:center;margin-top:24px"><a href="novidades/" style="color:var(--gold);font-size:1.1em">Ver todas as novidades e atualizações</a></p></section>
+
+  <section id="salao" class="salao-promo">
+    <div><header class="sec"><span>Nas lives da Twitch</span><h2>Salão do Juramento</h2></header>
+      <p class="lead">Durante as lives, o Salão abre com uma corrida multiplayer em que o chat corre junto na tela da live, além do mini game solo, do quiz de heróis e do desafio dos chefes.</p>
+      <a class="btn red" href="salao.html">Entrar no Salão</a></div>
+    <div class="salao-promo-arte" aria-hidden="true"><img src="assets/p-selka-padrao.webp" alt="" loading="lazy"><img src="assets/c-vulcanica-demonio3.webp" alt="" loading="lazy"><img src="assets/p-garrick-padrao.webp" alt="" loading="lazy"></div>
+  </section>
+
+  <section id="perguntas"><header class="sec"><span>Antes de jogar</span><h2>Perguntas</h2></header><div id="faq" class="faq"></div></section>
+
+  <section id="ficha" class="ficha-sec">
+    <div><header class="sec"><span>Imprensa e criadores</span><h2>Ficha do jogo</h2></header><table id="ficha-tab" class="ficha"></table></div>
+    <div><header class="sec"><span>Comunidade</span><h2>Siga o juramento</h2></header>
+      <p class="lead">Novidades, vídeos e lives saem primeiro nas redes.</p>
+      <div id="redes" class="redes"></div>
+      <p class="contato">Contato e imprensa: <a id="email" href="#"></a></p>
+      <details class="apoio"><summary>Apoie o desenvolvimento por Pix</summary>
+        <div class="apoio-box"><div><p>Chave (<span id="pix-tipo"></span>):</p><code id="pix-chave"></code><button id="copiar" class="btn">Copiar chave</button><p id="copiado" class="ok" aria-live="polite"></p></div><img class="qr" src="assets/pix-qrcode.png" alt="QR Code para apoiar por Pix" width="240" height="240" loading="lazy"></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="final">
+    <p class="final-k">Inscrições abertas</p>
+    <h2>O juramento te espera.</h2>
+    <a class="btn red grande" href="#inscricao">Quero jogar primeiro</a>
+  </section>
+
+</main>
+<footer>
+  <img src="assets/emblema.webp" alt="" width="72" height="72">
+  <p class="f-title">Ashem Vow</p>
+  <p class="f-links"><a href="#inscricao">Inscrição</a> · <a href="conta.html">Conta</a> · <a href="privacidade.html">Privacidade</a> · <a href="excluir-conta.html">Excluir conta</a> · <a id="f-email" href="#">Contato</a></p>
+  <p>© <span id="ano"></span> Ashem Vow. Todos os direitos reservados.</p>
+</footer>
+<script src="content.js?v=13"></script><script src="app.js?v=13"></script>
+<a class="barra-cta" id="barra-cta" href="#inscricao">Seja testador do Ashem Vow <b>Inscrever</b></a>
+<script>
+(() => { const bar = document.getElementById("barra-cta"), alvo = document.getElementById("inscricao"), topo = document.getElementById("topo");
+  let vendoForm = false, vendoTopo = true;
+  const upd = () => bar.classList.toggle("on", !vendoForm && !vendoTopo);
+  new IntersectionObserver(e => { vendoForm = e[0].isIntersecting; upd(); }).observe(alvo);
+  new IntersectionObserver(e => { vendoTopo = e[0].isIntersecting; upd(); }, { threshold: .25 }).observe(topo); })();
+</script>
+</body></html>

@@ -6,5 +6,6 @@ Disallow: /arena.html
 Disallow: /salao-admin.html
 Disallow: /overlay-salao.html
 Disallow: /tiktok.html
+Disallow: /previa.html
 
 Sitemap: https://ashemvow.com.br/sitemap.xml
