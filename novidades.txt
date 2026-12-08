@@ -1,3 +1,17 @@
+VERSÃO 15 · LOGIN, MOLDURAS E INVENTÁRIO
+
+CORREÇÃO: LOGIN COM GOOGLE
+O erro "No credentials available" foi corrigido. Se o seu celular ainda tiver problema, use o botão "Entrar pelo navegador".
+
+NOVO: MOLDURAS E LOJA DE MOLDURAS
+Molduras novas para os heróis, liberadas ao evoluir a carta até o nível 5, e a aba Molduras na loja com 16 molduras.
+
+NOVO: INVENTÁRIO
+Molduras, banners, avatares, títulos, poções, cartas e itens ficam no Inventário, e é lá que você equipa.
+
+SITE NOVO
+O site agora é ashemvow.com.br.
+
 VERSÃO 14 · DRAVETH E CARTAS DOS HERÓIS
 
 NOVO HERÓI: DRAVETH, O POSSUÍDO DA ARMADURA
