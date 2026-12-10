@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="inicio.css?v=1">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4655197030235579" crossorigin="anonymous"></script>
 <meta name="google-adsense-account" content="ca-pub-4655197030235579">
 </head>
@@ -33,23 +34,14 @@
       <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
       <p id="frase" class="frase"></p>
       <p id="chamada" class="chamada"></p>
-      <div class="btns"><a class="btn red" href="#inscricao">Quero jogar primeiro</a><a class="btn" href="#saga">Assistir à saga</a></div>    </div>
-    <div class="hero-art"><img class="hero-knight" src="assets/logo-ashem-vow.webp" alt="Logo de Ashem Vow: guerreiro encapuzado sob a lua vermelha" width="800" height="800"></div>
+      <div class="btns"><a class="btn red" href="#inscricao">Quero ser testador</a><a class="btn" href="manga.html">Ler o mangá grátis</a></div><p class="hero-play">Teste fechado aberto na Google Play</p>    </div>
+    <div class="hero-art"><figure class="tela-jogo"><video src="assets/topo-gameplay.mp4" poster="assets/topo-gameplay.webp" autoplay muted loop playsinline preload="auto" aria-label="Gameplay de Ashem Vow: Garrick no Modo Abismo"></video><figcaption>Gameplay real · Modo Abismo</figcaption></figure></div>
   </div>
 </section>
 
 <div class="faixa" aria-label="Destaques do jogo"><div id="faixa" class="faixa-trilho"></div></div>
 
 <main>
-  <section id="saga"><header class="sec"><span>Em vídeo</span><h2>A saga</h2></header>
-    <p class="lead">Onze capítulos, da Lua Rubra à escolha final: renovar ou quebrar o juramento.</p>
-    <div class="video" id="saga-video" data-id="7UhEcFNO2N4">
-      <button type="button" class="vplay" aria-label="Assistir à saga de Ashem Vow">
-        <img src="assets/saga-miniatura.webp" alt="Ashem Vow: a saga completa" width="1280" height="720" loading="lazy"><span class="vbtn" aria-hidden="true"></span>
-      </button>
-    </div>
-  </section>
-
   <section id="momentos"><header class="sec"><span>Direto do jogo</span><h2>Seis momentos</h2></header>
     <div class="carrossel">
       <div id="mom-trilho" class="mom-trilho" tabindex="0" aria-label="Momentos do jogo"></div>
@@ -57,12 +49,18 @@
     </div>
   </section>
 
-  <section id="jogo"><header class="sec"><span>Como se joga</span><h2>Uma partida</h2></header>
-    <p id="sobre" class="lead"></p>
-    <ol id="partida" class="partida"></ol>
-    <ul id="numeros" class="numeros"></ul>
+  <section id="herois"><header class="sec"><span>Doze juramentos</span><h2>Heróis</h2></header>
+    <p class="lead">Cada herói tem habilidades só dele. Toque num retrato para conhecer.</p>
+    <div id="roster" class="roster" role="tablist" aria-label="Escolha um herói"></div>
+    <article id="heroi-det" class="heroi-det" role="tabpanel" aria-live="polite"></article>
   </section>
 
+  <section id="manga-faixa" class="manga-faixa">
+    <a class="mf-capa" href="manga.html"><img src="assets/manga/q01.webp?v=2" alt="Capa do mangá Ashem Vow, Volume 1: A Lua Rubra" loading="lazy" width="600" height="900"></a>
+    <div class="mf-texto"><header class="sec"><span>A história continua aqui</span><h2>Leia o mangá grátis</h2></header>
+      <p class="lead">Dois volumes em nanquim contam como Garrick virou a Chave e por que doze pessoas acordaram com a mesma marca. O jogo traz a ação; a história está no mangá.</p>
+      <div class="btns"><a class="btn red" href="manga.html?v=1&amp;p=1">Começar o Volume 1</a><a class="btn" href="manga.html?v=2&amp;p=1">Volume 2</a></div></div>
+  </section>
   <section id="inscricao" class="inscricao">
     <div class="insc-texto">
       <header class="sec"><span>Teste fechado · Android</span><h2>Seja um dos primeiros</h2></header>
@@ -91,15 +89,30 @@
     </div>
   </section>
 
-  <section id="herois"><header class="sec"><span>Doze juramentos</span><h2>Heróis</h2></header>
-    <p class="lead">Cada herói tem habilidades só dele. Toque num retrato para conhecer.</p>
-    <div id="roster" class="roster" role="tablist" aria-label="Escolha um herói"></div>
-    <article id="heroi-det" class="heroi-det" role="tabpanel" aria-live="polite"></article>
+  <section id="saga"><header class="sec"><span>Em vídeo</span><h2>A saga</h2></header>
+    <p class="lead">Onze capítulos, da Lua Rubra à escolha final: renovar ou quebrar o juramento.</p>
+    <div class="video" id="saga-video" data-id="7UhEcFNO2N4">
+      <button type="button" class="vplay" aria-label="Assistir à saga de Ashem Vow">
+        <img src="assets/saga-miniatura.webp" alt="Ashem Vow: a saga completa" width="1280" height="720" loading="lazy"><span class="vbtn" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <section id="jogo"><header class="sec"><span>Como se joga</span><h2>Uma partida</h2></header>
+    <p id="sobre" class="lead"></p>
+    <ol id="partida" class="partida"></ol>
+    <ul id="numeros" class="numeros"></ul>
   </section>
 
   <section id="alem"><header class="sec"><span>Além da partida</span><h2>Para voltar todo dia</h2></header><div id="recursos" class="recursos"></div></section>
 
   <section id="criaturas"><header class="sec"><span>Bestiário</span><h2>Criaturas</h2></header><p class="lead">Todas voam. Cada cenário tem nove espécies próprias, nas cores do lugar, e três chefes.</p><div id="criaturas-abas" class="abas"></div><div id="criaturas-itens" class="criaturas"></div></section>
+
+  <section id="telas"><header class="sec"><span>Mídia</span><h2>Telas do jogo</h2></header><div id="telas-itens" class="telas"></div></section>
+
+  <div class="ad" data-ad></div>
+
+  <section id="noticias"><header class="sec"><span>Do juramento</span><h2>Notícias</h2></header><div id="news" class="news-cards"></div><p style="text-align:center;margin-top:24px"><a href="novidades/" style="color:var(--gold);font-size:1.1em">Ver todas as novidades e atualizações</a></p></section>
 
   <section id="salao" class="salao-promo">
     <div><header class="sec"><span>Nas lives da Twitch</span><h2>Salão do Juramento</h2></header>
@@ -107,12 +120,6 @@
       <a class="btn red" href="salao.html">Entrar no Salão</a></div>
     <div class="salao-promo-arte" aria-hidden="true"><img src="assets/p-selka-padrao.webp" alt="" loading="lazy"><img src="assets/c-vulcanica-demonio3.webp" alt="" loading="lazy"><img src="assets/p-garrick-padrao.webp" alt="" loading="lazy"></div>
   </section>
-
-  <section id="telas"><header class="sec"><span>Mídia</span><h2>Telas do jogo</h2></header><div id="telas-itens" class="telas"></div></section>
-
-  <div class="ad" data-ad></div>
-
-  <section id="noticias"><header class="sec"><span>Do juramento</span><h2>Notícias</h2></header><div id="news" class="news-cards"></div><p style="text-align:center;margin-top:24px"><a href="novidades/" style="color:var(--gold);font-size:1.1em">Ver todas as novidades e atualizações</a></p></section>
 
   <section id="perguntas"><header class="sec"><span>Antes de jogar</span><h2>Perguntas</h2></header><div id="faq" class="faq"></div></section>
 
@@ -133,6 +140,7 @@
     <h2>O juramento te espera.</h2>
     <a class="btn red grande" href="#inscricao">Quero jogar primeiro</a>
   </section>
+
 </main>
 <footer>
   <img src="assets/emblema.webp" alt="" width="72" height="72">
@@ -141,4 +149,12 @@
   <p>© <span id="ano"></span> Ashem Vow. Todos os direitos reservados.</p>
 </footer>
 <script src="content.js?v=15"></script><script src="app.js?v=15"></script>
+<a class="barra-cta" id="barra-cta" href="#inscricao">Seja testador do Ashem Vow <b>Inscrever</b></a>
+<script>
+(() => { const bar = document.getElementById("barra-cta"), alvo = document.getElementById("inscricao"), topo = document.getElementById("topo");
+  let vendoForm = false, vendoTopo = true;
+  const upd = () => bar.classList.toggle("on", !vendoForm && !vendoTopo);
+  new IntersectionObserver(e => { vendoForm = e[0].isIntersecting; upd(); }).observe(alvo);
+  new IntersectionObserver(e => { vendoTopo = e[0].isIntersecting; upd(); }, { threshold: .25 }).observe(topo); })();
+</script>
 </body></html>
